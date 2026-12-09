@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FA86C72830C9317A002D02A7 /* Manager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA86C72730C9317A002D02A7 /* Manager.swift */; };
+		FA86C72B30C9331D002D02A7 /* EndPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA86C72A30C9331D002D02A7 /* EndPoint.swift */; };
+		FA86C72E30C93BBE002D02A7 /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA86C72D30C93BBE002D02A7 /* Product.swift */; };
 		FA8E1C7830C92441005776AF /* JJNetworkManagerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8E1C7730C92441005776AF /* JJNetworkManagerApp.swift */; };
 		FA8E1C7A30C92441005776AF /* PostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8E1C7930C92441005776AF /* PostView.swift */; };
 		FA8E1C7C30C92446005776AF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA8E1C7B30C92446005776AF /* Assets.xcassets */; };
@@ -14,6 +17,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		FA86C72730C9317A002D02A7 /* Manager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Manager.swift; sourceTree = "<group>"; };
+		FA86C72A30C9331D002D02A7 /* EndPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndPoint.swift; sourceTree = "<group>"; };
+		FA86C72D30C93BBE002D02A7 /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
 		FA8E1C7430C92441005776AF /* JJNetworkManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JJNetworkManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA8E1C7730C92441005776AF /* JJNetworkManagerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JJNetworkManagerApp.swift; sourceTree = "<group>"; };
 		FA8E1C7930C92441005776AF /* PostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostView.swift; sourceTree = "<group>"; };
@@ -32,6 +38,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		FA86C72930C931AA002D02A7 /* NetworkManager */ = {
+			isa = PBXGroup;
+			children = (
+				FA86C72730C9317A002D02A7 /* Manager.swift */,
+				FA86C72A30C9331D002D02A7 /* EndPoint.swift */,
+			);
+			path = NetworkManager;
+			sourceTree = "<group>";
+		};
+		FA86C72C30C93BAD002D02A7 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				FA86C72D30C93BBE002D02A7 /* Product.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
 		FA8E1C6B30C92441005776AF = {
 			isa = PBXGroup;
 			children = (
@@ -51,6 +74,8 @@
 		FA8E1C7630C92441005776AF /* JJNetworkManager */ = {
 			isa = PBXGroup;
 			children = (
+				FA86C72C30C93BAD002D02A7 /* Model */,
+				FA86C72930C931AA002D02A7 /* NetworkManager */,
 				FA8E1C7730C92441005776AF /* JJNetworkManagerApp.swift */,
 				FA8E1C7930C92441005776AF /* PostView.swift */,
 				FA8E1C7B30C92446005776AF /* Assets.xcassets */,
@@ -138,6 +163,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				FA8E1C7A30C92441005776AF /* PostView.swift in Sources */,
+				FA86C72830C9317A002D02A7 /* Manager.swift in Sources */,
+				FA86C72E30C93BBE002D02A7 /* Product.swift in Sources */,
+				FA86C72B30C9331D002D02A7 /* EndPoint.swift in Sources */,
 				FA8E1C7830C92441005776AF /* JJNetworkManagerApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

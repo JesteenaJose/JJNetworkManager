@@ -11,7 +11,10 @@ import SwiftUI
 struct JJNetworkManagerApp: App {
     var body: some Scene {
         WindowGroup {
-            PostView()
+            PostView(product:
+                        Product(id: 0, title: "No product found", description: "No data")
+            )
+            
         }
     }
 }

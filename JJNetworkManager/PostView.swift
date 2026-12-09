@@ -8,19 +8,29 @@
 import SwiftUI
 
 struct PostView: View {
+    
+ @State  var product : Product
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundColor(.accentColor)
-            Text("Hello, world!")
+            
+                Text(product.title)
+                Text(product.description)
+           
+            
+        }.task {
+            //here await is used for  Manager.shared.getData()
+             product = await Manager.shared.getData()
+          
         }
-        .padding()
+        
     }
 }
 
 struct PostView_Previews: PreviewProvider {
     static var previews: some View {
-        PostView()
+        PostView(product:
+                    Product(id: 0, title: "No product found", description: "No data")
+        )
     }
 }
