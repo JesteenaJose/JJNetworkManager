@@ -1,0 +1,37 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode build output & caches
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Personal Xcode user data (keep shared schemes in xcshareddata)
+xcuserdata/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Playgrounds inside a project
+playground.xcworkspace
+timeline.xctimeline
+
+# Swift Package Manager local build folder
+.build/
+
+# CocoaPods (uncomment Pods/ if you do not want to commit third-party pods)
+# Pods/
+
+# Carthage
+Carthage/Build/
+
+# Local secrets & environment files (never commit API keys)
+*.env
+.env.*
+Secrets.plist
