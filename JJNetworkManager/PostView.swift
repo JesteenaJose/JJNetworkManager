@@ -20,8 +20,15 @@ struct PostView: View {
             
         }.task {
             //here await is used for  Manager.shared.getData()
-             product = await Manager.shared.getData()
+           //  product = await Manager.shared.getData()
           
+            
+            do {
+               product = try await Manager.shared.getDataWithGeneric()
+
+            }catch {
+                print(error)
+            }
         }
         
     }
