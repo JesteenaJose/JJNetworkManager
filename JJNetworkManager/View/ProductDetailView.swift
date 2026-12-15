@@ -7,24 +7,32 @@
 
 import SwiftUI
 
-struct PostView: View {
+struct ProductDetailView: View {
     
- @State  var product : Product
+ @State  var product : Product?
     
     var body: some View {
         VStack {
             
-                Text(product.title)
-                Text(product.description)
+            Group {
+                if let product = product {
+                    Text(product.title)
+                    Text(product.description)
+                } else {
+                    Text("No Data Found")
+                }
+            }
+            
+          
            
             
         }.task {
             //here await is used for  Manager.shared.getData()
            //  product = await Manager.shared.getData()
           
-            
+            //Get a single product
             do {
-               product = try await Manager.shared.getDataWithGeneric()
+                product = try await Manager.shared.getDataWithGeneric(from: EndPoints.getSingleProduct(1))
 
             }catch {
                 print(error)
@@ -36,8 +44,6 @@ struct PostView: View {
 
 struct PostView_Previews: PreviewProvider {
     static var previews: some View {
-        PostView(product:
-                    Product(id: 0, title: "No product found", description: "No data")
-        )
+        ProductDetailView()
     }
 }

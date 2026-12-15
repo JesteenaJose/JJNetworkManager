@@ -7,7 +7,13 @@
 
 import Foundation
 
-struct Product : Codable{
+struct ProductResponse : Codable,Hashable {
+    let products : [Product]
+}
+
+
+
+struct Product : Codable,Hashable{
     let id : Int
     let  title : String
     let description : String

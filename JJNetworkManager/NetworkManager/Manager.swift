@@ -43,17 +43,32 @@ final class Manager {
     }
     
   //func without parameter plus implementing generic
-    func getDataWithGeneric<T:Codable>()async throws -> T  {
+    func getDataWithGeneric<T:Codable>(
+        from endPoint: EndPoints
+    )async throws -> T  {
+        
+        let url = try endPoint.makeURL()
+        let data : Data
+        let response : URLResponse
+        
+        do {
+            (data,response) =  try await URLSession.shared.data(from: url)
+            
+        }catch {
+            throw  NetworkError.connectionFailed(error)
+        }
+        
+        guard let httpResponse = response as? HTTPURLResponse else {throw NetworkError.invalidURLResponse}
+        
+        guard (200...299).contains(httpResponse.statusCode) else {throw NetworkError.statusCode(httpResponse.statusCode)}
+        
+        do {
+            let responseData = try JSONDecoder().decode(T.self, from: data)
+            return responseData
+        }catch {
+            throw NetworkError.failedDecoding(error)
+        }
 
-        let urlString = "https://dummyjson.com/products/1"
-        
-        guard let url = URL(string: urlString) else { throw URLError(.badURL)}
-        
-        let (data,_) =  try await URLSession.shared.data(from: url)
-        
-        let responseData = try JSONDecoder().decode(T.self, from: data)
-        
-        return responseData
         
     }    
     
