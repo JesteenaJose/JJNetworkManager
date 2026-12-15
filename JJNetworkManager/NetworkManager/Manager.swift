@@ -17,7 +17,9 @@ final class Manager {
     private  let session : URLSession
     private let decoder : JSONDecoder
     
-    //here init with URLSession is used for cancellation of function .
+    /*here init with URLSession is used for :-
+        - Cancel individual calls via structured concurrency(Task.cancel())
+     */
     //ensure
     init(session :URLSession = .shared,decoder : JSONDecoder = JSONDecoder()){
         self.session = session
