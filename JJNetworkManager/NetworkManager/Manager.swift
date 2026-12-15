@@ -14,32 +14,14 @@ final class Manager {
     
     //one shared instance
     static  let shared = Manager()
+    private  let session : URLSession
+    private let decoder : JSONDecoder
     
+    //here init with URLSession is used for cancellation of function .
     //ensure
-    private init(){}
-    
-    func getData() async -> Product{
-        
-        var product :Product = Product(id: 0, title: "No product found", description: "No data")
-        
-        let urlString = "https://dummyjson.com/products/1"
-        guard  let url =  URL(string: urlString) else { return product}
-        
-        
-        do {
-            //here await is used for  url
-            let (data,_) =   try await URLSession.shared.data(from: url)
-            // print(String(data: data, encoding: .utf8))
-            // print(response)
-            
-            let productResponse = try JSONDecoder().decode(Product.self, from: data)
-            product = productResponse
-            
-        }catch{
-            print(error)
-        }
-        
-        return product
+    init(session :URLSession = .shared,decoder : JSONDecoder = JSONDecoder()){
+        self.session = session
+        self.decoder = decoder
     }
     
   //func without parameter plus implementing generic
@@ -52,7 +34,7 @@ final class Manager {
         let response : URLResponse
         
         do {
-            (data,response) =  try await URLSession.shared.data(from: url)
+            (data,response) =  try await session.data(from: url)
             
         }catch {
             throw  NetworkError.connectionFailed(error)
@@ -63,7 +45,7 @@ final class Manager {
         guard (200...299).contains(httpResponse.statusCode) else {throw NetworkError.statusCode(httpResponse.statusCode)}
         
         do {
-            let responseData = try JSONDecoder().decode(T.self, from: data)
+            let responseData = try decoder.decode(T.self, from: data)
             return responseData
         }catch {
             throw NetworkError.failedDecoding(error)
