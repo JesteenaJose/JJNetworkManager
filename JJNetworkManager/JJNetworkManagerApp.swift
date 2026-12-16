@@ -11,8 +11,8 @@ import SwiftUI
 struct JJNetworkManagerApp: App {
     var body: some Scene {
         WindowGroup {
-            ProductDetailView()            
-          //  ProductListView()
+          //  ProductDetailView()
+           ProductListView()
         }
     }
 }

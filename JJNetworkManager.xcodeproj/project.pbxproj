@@ -14,6 +14,7 @@
 		FA8E1C7A30C92441005776AF /* ProductDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8E1C7930C92441005776AF /* ProductDetailView.swift */; };
 		FA8E1C7C30C92446005776AF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA8E1C7B30C92446005776AF /* Assets.xcassets */; };
 		FA8E1C7F30C92446005776AF /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA8E1C7E30C92446005776AF /* Preview Assets.xcassets */; };
+		FA8FA47B30D11C9D00D33119 /* URLRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8FA47A30D11C9D00D33119 /* URLRoot.swift */; };
 		FADFE8AC30CFC2A8003C34B1 /* ProductListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADFE8AB30CFC2A8003C34B1 /* ProductListView.swift */; };
 		FADFE8AF30CFC82A003C34B1 /* JJNetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADFE8AE30CFC82A003C34B1 /* JJNetworkError.swift */; };
 /* End PBXBuildFile section */
@@ -27,6 +28,7 @@
 		FA8E1C7930C92441005776AF /* ProductDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductDetailView.swift; sourceTree = "<group>"; };
 		FA8E1C7B30C92446005776AF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FA8E1C7E30C92446005776AF /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		FA8FA47A30D11C9D00D33119 /* URLRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLRoot.swift; sourceTree = "<group>"; };
 		FADFE8AB30CFC2A8003C34B1 /* ProductListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListView.swift; sourceTree = "<group>"; };
 		FADFE8AE30CFC82A003C34B1 /* JJNetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JJNetworkError.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -79,6 +81,7 @@
 		FA8E1C7630C92441005776AF /* JJNetworkManager */ = {
 			isa = PBXGroup;
 			children = (
+				FA8FA47930D11C4400D33119 /* Private */,
 				FADFE8AD30CFC7F3003C34B1 /* View */,
 				FA86C72C30C93BAD002D02A7 /* Model */,
 				FA86C72930C931AA002D02A7 /* NetworkManager */,
@@ -95,6 +98,14 @@
 				FA8E1C7E30C92446005776AF /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		FA8FA47930D11C4400D33119 /* Private */ = {
+			isa = PBXGroup;
+			children = (
+				FA8FA47A30D11C9D00D33119 /* URLRoot.swift */,
+			);
+			path = Private;
 			sourceTree = "<group>";
 		};
 		FADFE8AD30CFC7F3003C34B1 /* View */ = {
@@ -183,6 +194,7 @@
 				FA86C72E30C93BBE002D02A7 /* Product.swift in Sources */,
 				FA86C72B30C9331D002D02A7 /* EndPoint.swift in Sources */,
 				FA8E1C7830C92441005776AF /* JJNetworkManagerApp.swift in Sources */,
+				FA8FA47B30D11C9D00D33119 /* URLRoot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

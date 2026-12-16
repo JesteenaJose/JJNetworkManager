@@ -35,3 +35,5 @@ Carthage/Build/
 *.env
 .env.*
 Secrets.plist
+
+Private/
